@@ -51,7 +51,7 @@ app/src/main/java/com/seniormove/
 3. Selecione a opção **Open** e navegue até a pasta raiz do projeto.
 4. Aguarde a sincronização do **Gradle** e o download das dependências.
 5. Crie ou selecione um emulador (AVD) rodando **Android 7.0 (API 24)** ou superior (ou conecte um dispositivo físico via Depuração USB).
-6. Execute o projeto clicando no botão **Run ()**.
+6. Execute o projeto clicando no botão **Run **.
 
 > **Nota de Teste:** Na tela inicial de Login, selecione o perfil **Administrador** para ter acesso irrestrito a todas as funcionalidades e cadastros do aplicativo.
 

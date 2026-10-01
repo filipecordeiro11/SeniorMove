@@ -18,7 +18,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** Cadastro das doenças e restrições físicas de um idoso. */
 public class SaudeFormActivity extends BaseActivity {
 
     private IdosoRepository repository;
@@ -65,7 +64,6 @@ public class SaudeFormActivity extends BaseActivity {
         findViewById(R.id.btnSalvarSaude).setOnClickListener(v -> salvar());
     }
 
-    /** Mostra as restrições que as doenças marcadas trazem automaticamente. */
     private void atualizarRestricoesAplicadas() {
         Set<String> aplicadas = new LinkedHashSet<>();
         for (String doenca : marcados(checksDoencas)) {

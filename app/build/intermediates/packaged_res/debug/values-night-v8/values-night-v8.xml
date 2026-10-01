@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="app_bar">#163A78</color>
+    <color name="botao_secundario">#2B3550</color>
+    <color name="divisor">#2C313D</color>
+    <color name="icone_menu">#9DBEFF</color>
+    <color name="icone_menu_fundo">#25304A</color>
+    <color name="seniormove_accent">#3B72D9</color>
+    <color name="seniormove_background">#0E1014</color>
+    <color name="seniormove_primary">#3B72D9</color>
+    <color name="seniormove_primary_dark">#0F2F63</color>
+    <color name="status_confirmada">#7BD99A</color>
+    <color name="status_pendente">#FFB866</color>
+    <color name="superficie">#181B22</color>
+    <color name="superficie_variante">#232836</color>
+    <color name="texto_primario">#F1F3F7</color>
+    <color name="texto_secundario">#B8BDC9</color>
+    <color name="titulo_marca">#8FB4FF</color>
+</resources>

@@ -1,0 +1,27 @@
+<resources>
+    <!-- Marca -->
+    <color name="seniormove_primary">#1A4D9B</color>
+    <color name="seniormove_primary_dark">#0F3B7A</color>
+    <color name="seniormove_accent">#1A4D9B</color>
+    <color name="seniormove_background">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#111111</color>
+
+    <!-- Barra superior -->
+    <color name="app_bar">#1A4D9B</color>
+    <color name="on_app_bar">#FFFFFF</color>
+
+    <!-- Superfícies e textos (mudam no modo escuro) -->
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_variante">#EAF0FB</color>
+    <color name="texto_primario">#111111</color>
+    <color name="texto_secundario">#4A4F5A</color>
+    <color name="titulo_marca">#1A4D9B</color>
+    <color name="divisor">#DDE3EE</color>
+    <color name="botao_secundario">#DCE6F8</color>
+    <color name="erro">#C62828</color>
+    <color name="status_confirmada">#1B6B34</color>
+    <color name="status_pendente">#A14A00</color>
+    <color name="icone_menu">#1A4D9B</color>
+    <color name="icone_menu_fundo">#DCE6F8</color>
+</resources>

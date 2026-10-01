@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">SeniorMove</string>
+    <string name="login_title">SeniorMove</string>
+    <string name="login_subtitle">Notificações de exercício para idosos</string>
+    <string name="login_escolha_perfil">Escolha seu perfil para continuar</string>
+    <string name="perfil_cuidador">Entrar como Cuidador</string>
+    <string name="perfil_administrador">Entrar como Administrador</string>
+    <string name="voltar">Voltar</string>
+    <string name="confirmar">Confirmar</string>
+    <string name="salvar">Salvar</string>
+    <string name="excluir">Excluir</string>
+
+    <string name="menu_idosos">Idosos</string>
+    <string name="menu_exercicios">Exercícios</string>
+    <string name="menu_notificacoes">Notificações</string>
+    <string name="menu_sair">Sair</string>
+    <string name="menu_idosos_desc">Cadastre e gerencie quem recebe os lembretes</string>
+    <string name="menu_exercicios_desc">Catálogo de exercícios disponíveis</string>
+    <string name="menu_notificacoes_desc">Envie lembretes e acompanhe as confirmações</string>
+    <string name="menu_perfil">Perfil: %1$s</string>
+    <string name="perfil_nome_cuidador">Cuidador</string>
+    <string name="perfil_nome_administrador">Administrador</string>
+
+    <string name="novo_idoso">Novo idoso</string>
+    <string name="editar_idoso">Editar idoso</string>
+    <string name="idosos_vazio_titulo">Nenhum idoso cadastrado ainda</string>
+    <string name="exercicios_vazio_titulo">Nenhum exercício cadastrado ainda</string>
+    <string name="vazio_dica_adicionar">Toque no botão + para adicionar</string>
+    <string name="vazio_dica_exercicio_cuidador">Peça ao Administrador para cadastrar os exercícios</string>
+    <string name="nome">Nome</string>
+    <string name="idade">Idade</string>
+    <string name="telefone">Telefone</string>
+    <string name="ativo">Ativo</string>
+
+    <string name="novo_exercicio">Novo exercício</string>
+    <string name="editar_exercicio">Editar exercício</string>
+    <string name="descricao">Descrição</string>
+    <string name="duracao_minutos">Duração (minutos)</string>
+    <string name="categoria">Categoria</string>
+
+    <string name="notificacoes_titulo">Notificações</string>
+    <string name="disparar_notificacao">Disparar notificação de exemplo</string>
+    <string name="historico">Histórico</string>
+    <string name="resumo_pendentes">Pendentes</string>
+    <string name="resumo_confirmadas">Confirmadas</string>
+    <string name="resumo_adesao">Adesão</string>
+    <string name="notificacoes_vazio_titulo">Nenhuma notificação ainda</string>
+    <string name="notificacoes_vazio_dica">Toque em “Disparar notificação de exemplo” para começar</string>
+
+    <string name="menu_saude">Saúde</string>
+    <string name="menu_saude_desc">Doenças e restrições de cada idoso</string>
+    <string name="menu_contato">Contato rápido</string>
+    <string name="menu_contato_desc">Ligue ou envie mensagem para os idosos</string>
+    <string name="saude_vazio_dica">Cadastre os idosos primeiro, no menu Idosos</string>
+    <string name="contato_vazio_dica">Cadastre idosos com telefone no menu Idosos</string>
+    <string name="saude_doencas">Doenças</string>
+    <string name="saude_restricoes">Restrições físicas</string>
+    <string name="restricoes_aplicadas">Restrições aplicadas pelas doenças: %1$s</string>
+    <string name="nenhuma">nenhuma</string>
+    <string name="restricoes_incompativeis">Restrições incompatíveis</string>
+    <string name="restricoes_incompativeis_dica">Este exercício não será indicado a idosos com as restrições marcadas.</string>
+    <string name="ligar">Ligar</string>
+    <string name="mensagem">SMS</string>
+</resources>

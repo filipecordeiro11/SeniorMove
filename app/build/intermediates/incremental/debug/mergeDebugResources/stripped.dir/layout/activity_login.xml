@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/seniormove_background"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="32dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/login_title"
+        android:textColor="@color/titulo_marca"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="40dp"
+        android:gravity="center"
+        android:text="@string/login_subtitle"
+        android:textColor="@color/texto_secundario"
+        android:textSize="16sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="@string/login_escolha_perfil"
+        android:textColor="@color/texto_primario"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnCuidador"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_marginBottom="12dp"
+        android:text="@string/perfil_cuidador"
+        android:textSize="16sp" />
+
+    <Button
+        android:id="@+id/btnAdministrador"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:text="@string/perfil_administrador"
+        android:textColor="@color/texto_primario"
+        android:textSize="16sp"
+        app:backgroundTint="@color/botao_secundario" />
+
+</LinearLayout>

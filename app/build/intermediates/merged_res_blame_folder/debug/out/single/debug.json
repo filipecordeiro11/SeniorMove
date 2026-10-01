@@ -1,0 +1,118 @@
+[
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_idoso_list.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_idoso_list.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_telefone.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_telefone.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_idoso_form.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_idoso_form.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.seniormove.app-main-41:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_menu.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_menu.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_exercicio_form.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_exercicio_form.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_lista_simples.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_lista_simples.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_bg_icone_menu.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/bg_icone_menu.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_saude.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_saude.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_include_estado_vazio.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/include_estado_vazio.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_arrow_back.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_arrow_back.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_include_toolbar.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/include_toolbar.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_check.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_check.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_add.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_add.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_item_contato.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/item_contato.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_item_notificacao.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/item_notificacao.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_login.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_login.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_mensagem.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_mensagem.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_idosos.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_idosos.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_notificacoes.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_notificacoes.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_saude_form.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_saude_form.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_item_exercicio.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/item_exercicio.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_notificacao.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_notificacao.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.seniormove.app-main-41:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_item_idoso.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/item_idoso.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/layout_activity_exercicio_list.xml.flat",
+        "source": "com.seniormove.app-main-41:/layout/activity_exercicio_list.xml"
+    },
+    {
+        "merged": "com.seniormove.app-merged_res-39:/drawable_ic_exercicios.xml.flat",
+        "source": "com.seniormove.app-main-41:/drawable/ic_exercicios.xml"
+    }
+]

@@ -1,0 +1,20 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.SeniorMove" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/seniormove_primary</item>
+        <item name="colorPrimaryVariant">@color/seniormove_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/seniormove_primary</item>
+        <item name="colorSecondaryVariant">@color/seniormove_primary_dark</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_primario</item>
+        <item name="colorOnBackground">@color/texto_primario</item>
+        <item name="colorError">@color/erro</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="colorAccent">@color/seniormove_accent</item>
+        <item name="android:colorBackground">@color/seniormove_background</item>
+        <item name="android:windowBackground">@color/seniormove_background</item>
+        <item name="android:statusBarColor">@color/app_bar</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

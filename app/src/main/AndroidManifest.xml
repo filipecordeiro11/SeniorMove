@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.SeniorMove"
+        android:usesCleartextTraffic="false">
+
+        <activity
+            android:name=".ui.login.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.menu.MenuActivity" android:exported="false" />
+        <activity android:name=".ui.idoso.IdosoListActivity" android:exported="false" />
+        <activity android:name=".ui.idoso.IdosoFormActivity" android:exported="false" />
+        <activity android:name=".ui.exercicio.ExercicioListActivity" android:exported="false" />
+        <activity android:name=".ui.exercicio.ExercicioFormActivity" android:exported="false" />
+        <activity android:name=".ui.notificacao.NotificacaoActivity" android:exported="false" />
+
+        <activity android:name=".ui.saude.SaudeListActivity" android:exported="false" />
+        <activity android:name=".ui.saude.SaudeFormActivity" android:exported="false" />
+        <activity android:name=".ui.contato.ContatoActivity" android:exported="false" />
+
+        <receiver
+            android:name=".service.ConfirmarNotificacaoReceiver"
+            android:exported="false" />
+
+    </application>
+</manifest>

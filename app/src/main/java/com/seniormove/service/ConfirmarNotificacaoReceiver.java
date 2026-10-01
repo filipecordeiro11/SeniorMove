@@ -8,6 +8,7 @@ import androidx.core.app.NotificationManagerCompat;
 
 import com.seniormove.model.Notificacao;
 import com.seniormove.repository.NotificacaoRepository;
+
 public class ConfirmarNotificacaoReceiver extends BroadcastReceiver {
 
     public static final String ACAO_CONFIRMAR = "com.seniormove.ACAO_CONFIRMAR_EXERCICIO";
@@ -16,6 +17,7 @@ public class ConfirmarNotificacaoReceiver extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        // Validação da ação recebida para processamento da notificação
         if (!ACAO_CONFIRMAR.equals(intent.getAction())) return;
 
         int id = intent.getIntExtra(EXTRA_NOTIFICACAO_ID, 0);

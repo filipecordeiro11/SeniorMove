@@ -62,3 +62,6 @@ app/src/main/java/com/seniormove/
 - `ESCOPO.md` — Descrição do problema, público-alvo, proposta de valor e cobertura de requisitos.
 - `BACKLOG.md` — Organização de tarefas, frentes de trabalho e distribuição das atividades entre os integrantes da equipe.
 - `docs/DOCUMENTACAO.md` — Detalhamento técnico dos requisitos funcionais, não funcionais
+
+
+Alunos: Marcos André, Arthur Lacerda, Filipe Cordeiro e Kenneth

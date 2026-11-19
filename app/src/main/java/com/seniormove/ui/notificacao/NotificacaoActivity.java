@@ -172,7 +172,7 @@ public class NotificacaoActivity extends BaseActivity {
         int idGerado = notificacaoRepository.inserir(notificacao);
 
         String mensagem = "Exercício: " + exercicio.getNome() + " (" + exercicio.getDuracaoMinutos() + " min)";
-        NotificationHelper.enviar(this, idGerado, "Hora do exercício, " + idoso.getNome() + "!", mensagem);
+        NotificationHelper.enviar(this, idGerado, "Hora do exercício, " + idoso.getNome() + "!", mensagem, idoso.getFotoPath());
 
         mostrarMensagem("Notificação enviada para " + idoso.getNome() + ".");
         carregarHistorico();

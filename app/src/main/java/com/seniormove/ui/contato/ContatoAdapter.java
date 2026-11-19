@@ -4,6 +4,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.seniormove.R;
 import com.seniormove.model.Idoso;
+import com.seniormove.util.FotoUtil;
 
 import java.util.List;
 
@@ -43,6 +45,7 @@ public class ContatoAdapter extends RecyclerView.Adapter<ContatoAdapter.ViewHold
         boolean temTelefone = !telefone.isEmpty();
 
         holder.txtNome.setText(idoso.getNome());
+        FotoUtil.carregar(holder.imgFoto, idoso.getFotoPath());
         holder.txtTelefone.setText(temTelefone ? telefone : "Sem telefone cadastrado");
         holder.btnLigar.setEnabled(temTelefone);
         holder.btnMensagem.setEnabled(temTelefone);
@@ -56,11 +59,13 @@ public class ContatoAdapter extends RecyclerView.Adapter<ContatoAdapter.ViewHold
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView txtNome, txtTelefone;
         Button btnLigar, btnMensagem;
+        ImageView imgFoto;
 
         ViewHolder(View itemView) {
             super(itemView);
             txtNome = itemView.findViewById(R.id.txtNomeContato);
             txtTelefone = itemView.findViewById(R.id.txtTelefoneContato);
+            imgFoto = itemView.findViewById(R.id.imgFotoContato);
             btnLigar = itemView.findViewById(R.id.btnLigar);
             btnMensagem = itemView.findViewById(R.id.btnMensagem);
         }

@@ -16,6 +16,11 @@ public class Idoso {
 
     private String doencas;
     private String restricoes;
+    private String fotoPath;
+    private String cep;
+    private String logradouro;
+    private String bairro;
+    private String cidade;
 
     public Idoso() {
         this.ativo = true;
@@ -37,6 +42,17 @@ public class Idoso {
     public void setDoencas(String doencas) { this.doencas = doencas; }
     public String getRestricoes() { return restricoes; }
     public void setRestricoes(String restricoes) { this.restricoes = restricoes; }
+
+    public String getFotoPath() { return fotoPath; }
+    public void setFotoPath(String fotoPath) { this.fotoPath = fotoPath; }
+    public String getCep() { return cep; }
+    public void setCep(String cep) { this.cep = cep; }
+    public String getLogradouro() { return logradouro; }
+    public void setLogradouro(String logradouro) { this.logradouro = logradouro; }
+    public String getBairro() { return bairro; }
+    public void setBairro(String bairro) { this.bairro = bairro; }
+    public String getCidade() { return cidade; }
+    public void setCidade(String cidade) { this.cidade = cidade; }
 
     @Override
     public String toString() { return "Idoso{id=" + id + ", nome='" + nome + "', idade=" + idade + "}"; }

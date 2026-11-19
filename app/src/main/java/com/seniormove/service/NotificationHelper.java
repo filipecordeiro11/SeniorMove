@@ -5,6 +5,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Build;
@@ -15,6 +17,8 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 
 import com.seniormove.R;
+
+import java.io.File;
 
 public class NotificationHelper {
 
@@ -34,7 +38,7 @@ public class NotificationHelper {
             }
         }
     }
-    public static void enviar(Context context, int idNotificacao, String titulo, String mensagem) {
+    public static void enviar(Context context, int idNotificacao, String titulo, String mensagem, String fotoPath) {
         Intent confirmar = new Intent(context, ConfirmarNotificacaoReceiver.class);
         confirmar.setAction(ConfirmarNotificacaoReceiver.ACAO_CONFIRMAR);
         confirmar.putExtra(ConfirmarNotificacaoReceiver.EXTRA_NOTIFICACAO_ID, idNotificacao);
@@ -53,6 +57,14 @@ public class NotificationHelper {
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .addAction(R.drawable.ic_check, context.getString(R.string.confirmar), acaoConfirmar)
                 .setAutoCancel(true);
+
+        // Se o idoso tem foto, ela aparece grande na notificação
+        if (fotoPath != null && new File(fotoPath).exists()) {
+            Bitmap foto = BitmapFactory.decodeFile(fotoPath);
+            if (foto != null) {
+                builder.setLargeIcon(foto);
+            }
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                 && ActivityCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)

@@ -1,8 +1,5 @@
 plugins {
     id 'com.android.application'
-    // Descomente a linha abaixo DEPOIS de colocar o arquivo google-services.json
-    // (gerado no console do Firebase) dentro da pasta app/ — veja o README.
-    // id 'com.google.gms.google-services'
 }
 
 android {
@@ -43,14 +40,19 @@ dependencies {
     implementation 'androidx.room:room-runtime:2.6.1'
     annotationProcessor 'androidx.room:room-compiler:2.6.1'
 
-    // Consumo de API externa (Retrofit + Gson)
+    // Consumo de API externa (Retrofit + Gson) — usado pelo ViaCEP
     implementation 'com.squareup.retrofit2:retrofit:2.9.0'
     implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
 
-    // Persistência remota (Firebase Firestore) — ativa quando o google-services.json for adicionado
-    // implementation platform('com.google.firebase:firebase-bom:32.7.0')
-    // implementation 'com.google.firebase:firebase-firestore'
+    // Persistência remota (Firebase Firestore)
+    implementation platform('com.google.firebase:firebase-bom:32.7.0')
+    implementation 'com.google.firebase:firebase-firestore'
 
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+}
+
+// O Firebase só é ligado se o arquivo google-services.json estiver na pasta app/ (veja o README)
+if (file('google-services.json').exists()) {
+    apply plugin: 'com.google.gms.google-services'
 }

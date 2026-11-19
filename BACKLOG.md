@@ -1,12 +1,19 @@
 # Backlog — SeniorMove (T01, ADS1252)
 
-> Atualizado em 01/10/2026.
+> Atualizado em 08/11/2026.
 
 ## Concluído
-- [x] 10 telas: Login, Menu, Lista/Formulário de Idoso, Lista/Formulário de Exercício, Saúde (lista e formulário), Notificações, Contato rápido (TODOS OS INTEGRANTES)
+- [x] 13 telas: Login, Criar conta, Recuperar senha, Menu, Lista/Formulário de Idoso, Lista/Formulário de Exercício, Saúde (lista e formulário), Notificações, Contato rápido, Usuários
 - [x] Saúde: doenças e restrições por idoso e bloqueio de exercícios incompatíveis (catálogo fixo) (ARTHUR E MARCOS)
 - [x] Contato rápido: ligar e enviar SMS pelo app (ARTHUR E MARCOS)
 - [x] CRUD de Idoso e de Exercício (FILIPE E KENNETH)
+- [x] Login com usuário e senha (hash SHA-256) e 2 perfis (RESPONSÁVEL: ___)
+- [x] Criar conta: cadastro de novos Cuidadores pela tela de login (RESPONSÁVEL: ___)
+- [x] Esqueci a senha offline, pela pergunta de segurança (RESPONSÁVEL: ___)
+- [x] Permissões por perfil, tela de Usuários e atalhos de demonstração no login (RESPONSÁVEL: ___)
+- [x] API externa ViaCEP: endereço pelo CEP no cadastro do idoso (RESPONSÁVEL: ___)
+- [x] Câmera: foto do idoso no cadastro, nas listas e na notificação (RESPONSÁVEL: ___)
+- [x] Persistência remota: envio dos dados para o Firebase Firestore (RESPONSÁVEL: ___)
 - [x] 2 perfis (Cuidador/Administrador) com regra de permissão no catálogo de exercícios (TODOS OS INTEGRANTES)
 - [x] Visual novo: tema azul escuro com modo claro e escuro legíveis, menu com cards, barra superior, botão flutuante (+), estado vazio e Snackbar (TODOS OS INTEGRANTES)
 - [x] Botão Confirmar dentro da notificação e painel de resumo (pendentes, confirmadas, adesão) (TODOS OS INTEGRANTES)
@@ -17,10 +24,9 @@
 
 ## COISAS QUE AINDA QUEREMOS FAZER ATÉ A T02 (A PARTE FINAL) 
 
-Criar o projeto no Firebase e implementar `RemoteSyncService` (persistência remota)
-Autenticação real (usuário/senha) com 2 perfis
+Sincronização remota nos dois sentidos (baixar dados do Firestore) e regras de segurança
+
 Doenças e Restrições em tabelas próprias com CRUD (hoje é um catálogo fixo no código)
-Escolher e integrar uma API externa pertinente ao domínio (requisito mínimo do guia)
 Agendar notificações automáticas por disponibilidade do idoso (WorkManager)
 Identidade visual (ícone do app e fontes)
 Testes automatizados básicos 

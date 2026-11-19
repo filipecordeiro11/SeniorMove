@@ -4,6 +4,7 @@ import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.seniormove.R;
 import com.seniormove.model.CatalogoSaude;
 import com.seniormove.model.Idoso;
+import com.seniormove.util.FotoUtil;
 
 import java.util.List;
 import java.util.Set;
@@ -52,6 +54,7 @@ public class SaudeAdapter extends RecyclerView.Adapter<SaudeAdapter.ViewHolder> 
                     + " · Restrições: " + (restricoes.isEmpty() ? "nenhuma" : TextUtils.join(", ", restricoes));
         }
         holder.txtDetalhes.setText(detalhe);
+        FotoUtil.carregar(holder.imgFoto, idoso.getFotoPath());
         holder.itemView.setOnClickListener(v -> listener.onSaudeClick(idoso));
     }
 
@@ -60,11 +63,13 @@ public class SaudeAdapter extends RecyclerView.Adapter<SaudeAdapter.ViewHolder> 
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView txtNome, txtDetalhes;
+        ImageView imgFoto;
 
         ViewHolder(View itemView) {
             super(itemView);
             txtNome = itemView.findViewById(R.id.txtNomeIdoso);
             txtDetalhes = itemView.findViewById(R.id.txtDetalhesIdoso);
+            imgFoto = itemView.findViewById(R.id.imgFotoIdoso);
         }
     }
 }

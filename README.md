@@ -15,6 +15,12 @@ O **SeniorMove** é um aplicativo móvel nativo em Android desenvolvido para aux
 - **Ações Rápidas na Notificação:** Botão de confirmação direto na notificação e painel com histórico e métricas de adesão (pendentes vs. confirmadas).
 - **Módulo de Saúde & Restrições:** Registro de doenças e restrições por idoso, bloqueando o disparo de exercícios incompatíveis.
 - **Contato Rápido:** Integração com os recursos nativos do dispositivo para efetuar ligações ou enviar SMS diretamente para o idoso ou responsável.
+- **Login com Senha (offline):** usuário e senha (guardada com hash SHA-256) definem o perfil; funciona sem internet. A tela de login tem **Criar conta** (novo Cuidador, com pergunta de segurança), **Esqueci a senha** (recuperação pela pergunta de segurança) e atalhos de demonstração para os dois perfis.
+- **Perfis com permissões diferentes:** o Administrador gerencia usuários, exercícios e idosos (inclusive exclui) e envia dados para a nuvem; o Cuidador cadastra idosos, preenche a saúde, dispara lembretes e usa o contato rápido, mas não exclui nem edita exercícios.
+- **Tela de Usuários (só Administrador):** lista as contas, muda o perfil e redefine senhas. O Menu mostra quem está logado e o que o perfil pode fazer.
+- **Foto do Idoso (Câmera):** a câmera do celular tira a foto no cadastro; ela aparece nas listas e na notificação.
+- **Endereço pelo CEP (API externa ViaCEP):** no cadastro do idoso, o CEP preenche rua, bairro e cidade.
+- **Nuvem (Firebase Firestore):** cópia dos idosos e exercícios na nuvem a cada salvamento (opcional).
 
 ---
 
@@ -23,8 +29,137 @@ O **SeniorMove** é um aplicativo móvel nativo em Android desenvolvido para aux
 - **Linguagem:** Java
 - **Ambiente de Desenvolvimento:** Android Studio
 - **Persistência Local:** SQLite através da biblioteca Room (`AppDatabase`, DAOs e Repositories)
-- **Recursos Nativos:** Android Push Notifications (`NotificationManager` / `NotificationHelper`) e Intent para chamadas/SMS
-- **Comunicação em Rede:** Retrofit (estrutura de integração com APIs REST)
+-
+ 
+*
+*
+P
+e
+r
+s
+i
+s
+t
+ê
+n
+c
+i
+a
+ 
+R
+e
+m
+o
+t
+a
+:
+*
+*
+ 
+F
+i
+r
+e
+b
+a
+s
+e
+ 
+F
+i
+r
+e
+s
+t
+o
+r
+e
+ 
+(
+`
+F
+i
+r
+e
+s
+t
+o
+r
+e
+S
+y
+n
+c
+S
+e
+r
+v
+i
+c
+e
+`
+)
+,
+ 
+c
+ó
+p
+i
+a
+ 
+d
+e
+ 
+i
+d
+a
+;
+ 
+s
+ó
+ 
+l
+i
+g
+a
+ 
+s
+e
+ 
+e
+x
+i
+s
+t
+i
+r
+ 
+o
+ 
+`
+g
+o
+o
+g
+l
+e
+-
+s
+e
+r
+v
+i
+c
+e
+s
+.
+j
+s
+o
+n
+`
+- **Recursos Nativos:** Notificações (`NotificationManager` / `NotificationHelper`), câmera (`TakePicture` + `FileProvider`) e Intent para chamadas/SMS
+- **Comunicação em Rede:** Retrofit consumindo a API ViaCEP
 - **UI/UX:** Layouts XML, Material Design, Suporte a Modo Claro/Escuro e navegação por Cards e Floating Action Buttons
 
 ---
@@ -32,13 +167,14 @@ O **SeniorMove** é um aplicativo móvel nativo em Android desenvolvido para aux
 ## Estrutura do Projeto
 
 app/src/main/java/com/seniormove/
-├── model/          # Entidades Room (Idoso, Exercicio, Notificacao) e modelos de apoio (Doenca, Restricao)
+├── model/          # Entidades Room (Idoso, Exercicio, Notificacao, Usuario) e CatalogoSaude (doenças e restrições)
 ├── data/
 │   ├── local/      # Banco de dados local (Room AppDatabase, DAOs)
 │   └── remote/     # Contratos e serviços para sincronização remota
 ├── network/        # Configuração do Retrofit e chamadas de API externa
 ├── repository/     # Camada de repositório (abstração e união das fontes de dados)
 ├── service/        # Serviços nativos (NotificationHelper para notificações)
+├── util/           # FotoUtil (reduz e mostra a foto do idoso)
 └── ui/             # Interfaces com o usuário (Activities, Adapters e gerenciamento de layouts)
 
 
@@ -53,7 +189,20 @@ app/src/main/java/com/seniormove/
 5. Crie ou selecione um emulador (AVD) rodando **Android 7.0 (API 24)** ou superior (ou conecte um dispositivo físico via Depuração USB).
 6. Execute o projeto clicando no botão **Run **.
 
-> **Nota de Teste:** Na tela inicial de Login, selecione o perfil **Administrador** para ter acesso irrestrito a todas as funcionalidades e cadastros do aplicativo.
+> **Contas de demonstração:** `admin` / `admin123` (Administrador) e `cuidador` / `cuidador123` (Cuidador), criadas na primeira abertura; na tela de login há botões que entram com elas. Se uma senha for redefinida, o botão de demonstração correspondente deixa de funcionar.
+
+---
+
+## Nuvem (Firebase) — opcional
+
+O app funciona sem a nuvem. Para ligá-la:
+
+1. No console do Firebase (console.firebase.google.com), crie um projeto e adicione um app Android com o pacote `com.seniormove`.
+2. Baixe o `google-services.json` e coloque na pasta `app/` (ele não vai para o Git; cada integrante precisa de uma cópia).
+3. Em **Firestore Database**, crie o banco em modo de teste.
+4. Sincronize o Gradle e rode. Na tela de Menu deve aparecer **Nuvem: conectada**. O botão **Enviar dados para a nuvem** envia tudo o que já estava cadastrado.
+
+Os dados aparecem no console, nas coleções `idosos` e `exercicios`.
 
 ---
 

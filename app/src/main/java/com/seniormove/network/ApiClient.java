@@ -5,17 +5,17 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    private static final String BASE_URL = "https://api.adviceslip.com/";
-    private static AdviceApiService servico;
+    private static final String VIACEP_URL = "https://viacep.com.br/";
+    private static ViaCepService viaCep;
 
-    public static AdviceApiService getAdviceApiService() {
-        if (servico == null) {
-            Retrofit retrofit = new Retrofit.Builder()
-                    .baseUrl(BASE_URL)
+    public static ViaCepService getViaCepService() {
+        if (viaCep == null) {
+            viaCep = new Retrofit.Builder()
+                    .baseUrl(VIACEP_URL)
                     .addConverterFactory(GsonConverterFactory.create())
-                    .build();
-            servico = retrofit.create(AdviceApiService.class);
+                    .build()
+                    .create(ViaCepService.class);
         }
-        return servico;
+        return viaCep;
     }
 }

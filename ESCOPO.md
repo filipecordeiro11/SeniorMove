@@ -1,4 +1,4 @@
-# Escopo — SeniorMove (Checkpoint 1, ADS1252)
+# Escopo — SeniorMove (Checkpoint 2, ADS1252)
 
 ## Problema e público
 Idosos que fazem acompanhamento físico frequentemente esquecem horários de exercícios
@@ -29,6 +29,8 @@ certa, respeitando as restrições de saúde de cada um."
 - **Foto do idoso** tirada pela câmera do celular
 - **Endereço pelo CEP** (API externa ViaCEP) no cadastro do idoso
 - **Nuvem:** cópia dos idosos e exercícios no Firebase Firestore (opcional, exige o `google-services.json`)
+- **Regra de idade:** o cadastro só aceita idosos de 60 a 130 anos
+- **Testes unitários (JUnit)** das regras de compatibilidade de exercícios e de idade
 - Persistência local (SQLite via Room) para todos os cadastros
 
 ## Fora desta primeira versão 

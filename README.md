@@ -9,7 +9,7 @@ O **SeniorMove** é um aplicativo móvel nativo em Android desenvolvido para aux
 - **Dois Perfis de Acesso:**
   - **Administrador:** Gerenciamento completo do sistema (cadastro de idosos, controle de exercícios e notificações).
   - **Cuidador:** Visualização de idosos, disparo de lembretes e acompanhamento da rotina.
-- **Gestão de Idosos (CRUD):** Cadastro e atualização de informações como nome, idade, telefone e status (ativo/inativo).
+- **Gestão de Idosos (CRUD):** Cadastro e atualização de informações como nome, idade, telefone e status (ativo/inativo). A idade só é aceita entre **60 e 130 anos** (regra `IdadeValidador`), com mensagem de erro fora dessa faixa.
 - **Catálogo de Exercícios (CRUD):** Gerenciamento de exercícios com nome, descrição, duração e categoria.
 - **Notificações Nativas do Android:** Disparo de lembretes reais no dispositivo para execução dos exercícios.
 - **Ações Rápidas na Notificação:** Botão de confirmação direto na notificação e painel com histórico e métricas de adesão (pendentes vs. confirmadas).
@@ -160,6 +160,7 @@ n
 `
 - **Recursos Nativos:** Notificações (`NotificationManager` / `NotificationHelper`), câmera (`TakePicture` + `FileProvider`) e Intent para chamadas/SMS
 - **Comunicação em Rede:** Retrofit consumindo a API ViaCEP
+- **Testes:** JUnit 4 (testes unitários das regras de negócio em `app/src/test/`)
 - **UI/UX:** Layouts XML, Material Design, Suporte a Modo Claro/Escuro e navegação por Cards e Floating Action Buttons
 
 ---
@@ -203,6 +204,17 @@ O app funciona sem a nuvem. Para ligá-la:
 4. Sincronize o Gradle e rode. Na tela de Menu deve aparecer **Nuvem: conectada**. O botão **Enviar dados para a nuvem** envia tudo o que já estava cadastrado.
 
 Os dados aparecem no console, nas coleções `idosos` e `exercicios`.
+
+---
+
+## Testes Automatizados
+
+Os testes unitários (JUnit 4) ficam em `app/src/test/java/com/seniormove/model/` e rodam na JVM, sem emulador:
+
+- `CatalogoSaudeTest` (12 testes): regra que decide se um exercício é compatível com as doenças e restrições do idoso.
+- `IdadeValidadorTest` (7 testes): regra de idade do cadastro, de 60 a 130 anos.
+
+Para rodar, clique com o botão direito na classe de teste no Android Studio e escolha **Run**. Os nomes dos métodos seguem o padrão `cenario_resultadoEsperado`.
 
 ---
 

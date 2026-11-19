@@ -22,7 +22,7 @@ certos, na hora certa, respeitando as restrições de saúde de cada um."
 | ID | Requisito | Perfil | Status |
 |---|---|---|---|
 | RF01 | Entrar com usuário e senha; o perfil (Cuidador ou Administrador) vem do usuário | Todos | Implementado |
-| RF02 | Cadastrar, listar, editar e excluir idosos (nome, idade, telefone, ativo/inativo) | Ambos | Implementado |
+| RF02 | Cadastrar, listar, editar e excluir idosos (nome, idade de 60 a 130 anos, telefone, ativo/inativo) | Ambos | Implementado |
 | RF03 | Cadastrar, listar, editar e excluir exercícios (nome, descrição, duração, categoria) | Administrador | Implementado |
 | RF04 | Cuidador pode apenas visualizar o catálogo de exercícios | Cuidador | Implementado |
 | RF05 | Disparar notificação real do Android lembrando um idoso ativo de um exercício | Ambos | Implementado (disparo manual) |
@@ -41,6 +41,7 @@ certos, na hora certa, respeitando as restrições de saúde de cada um."
 | RF19 | Tela de Usuários (Administrador): listar contas, mudar o perfil e redefinir senhas; o sistema não fica sem Administrador | Administrador | Implementado |
 | RF20 | Recuperar a senha sem internet, respondendo a pergunta de segurança cadastrada na criação da conta | Todos | Implementado |
 | RF21 | Mostrar quem está logado e o que o perfil pode fazer (Menu e mensagem ao entrar); atalhos de demonstração no login | Todos | Implementado |
+| RF22 | Validar a idade no cadastro: só idosos (de 60 a 130 anos), com mensagem de erro para idade abaixo de 60 ou acima de 130 (RN05) | Ambos | Implementado |
 | RF16 | Contato rápido: ligar ou enviar SMS para o idoso a partir do app (abre o discador e o app de mensagens) | Ambos | Implementado |
 
 ## 4. Requisitos não funcionais
@@ -56,11 +57,12 @@ certos, na hora certa, respeitando as restrições de saúde de cada um."
 | RNF08 | Rastreabilidade | Todo o código versionado em Git, com commits de todos os integrantes |
 | RNF09 | Acessibilidade visual | Interface legível nos modos claro e escuro, com paleta azul, branco e preto e contraste adequado |
 
-## 5. Regras de negócio (herdadas do projeto original em Java/IntelliJ)
+## 5. Regras de negócio
 - RN01 — Só idosos **ativos** recebem notificação.
 - RN02 — A notificação registra idoso, exercício, data/hora e status (pendente até ser confirmada).
 - RN03 — Apenas o **Administrador** cria, edita ou exclui exercícios.
 - RN04 — Um exercício não é indicado a idoso com restrição incompatível. As restrições do idoso são as marcadas diretamente mais as trazidas por suas doenças (RF11).
+- RN05 — O cadastro só aceita idosos de **60 a 130 anos** (classe `IdadeValidador`; 60 é a idade a partir da qual o Estatuto da Pessoa Idosa considera alguém idoso). Abaixo de 60, o app pede uma idade de idoso; acima de 130, avisa que a idade é inválida.
 
 ## 6. Modelagem de dados
 Entidades já persistidas com Room (SQLite): **Idoso**, **Exercicio**, **Notificacao**.
@@ -143,7 +145,7 @@ flowchart TD
 | Dados remotos | `data/remote/` | Contrato da sincronização remota (implementação no T02) |
 | Rede | `network/` | Retrofit consumindo a API ViaCEP (endereço pelo CEP) |
 | Serviço nativo | `service/` | Canal e envio de notificações do Android |
-| Modelo | `model/` | Entidades e regras do domínio |
+| Modelo | `model/` | Entidades e regras do domínio puras e testáveis (`CatalogoSaude`, `IdadeValidador`) |
 
 ### Navegação entre telas (13 telas)
 ```mermaid
@@ -185,17 +187,19 @@ flowchart LR
 | Código em camadas | ✅ ui / repository / data / network / service / model |
 | Git com histórico distribuído, README e backlog | 🟡 README e backlog prontos; commits de todos os integrantes dependem do time |
 
+### Testes automatizados (Lista L04)
+Os testes unitários usam JUnit 4, rodam na JVM (sem emulador) e ficam em `app/src/test/java/com/seniormove/model/`:
+
+| Classe de teste | Regra testada | Testes |
+|---|---|---|
+| `CatalogoSaudeTest` | Compatibilidade entre um exercício e as doenças e restrições do idoso (`CatalogoSaude`) | 12 |
+| `IdadeValidadorTest` | Idade válida de idoso, de 60 a 130 anos (`IdadeValidador`) | 7 |
+
+Cada classe tem um caminho feliz e casos de borda (valores nulos ou vazios, doença desconhecida, limites 59/60 e 130/131, idade zero ou negativa). Os métodos seguem o padrão `cenario_resultadoEsperado`. Para rodar: botão direito na classe de teste > Run. Os 19 testes passam.
+
 ## 10. Limitações conhecidas (assumidas nesta etapa)
 - `allowMainThreadQueries()` ligado no Room: simplificação do protótipo; migrar para threads/ViewModel no T02.
 - As contas criadas pelo app entram sempre como Cuidador; o Administrador promove alguém pela tela de Usuários. A recuperação de senha usa a pergunta de segurança (funciona offline, mas é mais fraca que um e-mail), e o hash é um SHA-256 simples (didático).
 - O disparo de notificação é manual (usa o primeiro idoso ativo e o primeiro exercício).
 - A nuvem é uma cópia de ida: o app não baixa dados do Firestore, e as regras do Firestore ficam em modo de teste.
-- Sem testes automatizados.
-
-## 11. Próximos passos (T02 — 19/11)
-1. Sincronização remota nos dois sentidos e regras de segurança do Firestore.
-2. Recuperação de senha por e-mail (exigiria Firebase Auth e internet, e por isso ficou de fora) e hash de senha com sal (PBKDF2).
-3. Doenças e Restrições em tabelas próprias (hoje catálogo fixo guardado como texto), com CRUD.
-4. Agendamento automático de lembretes (WorkManager).
-5. Agendar lembretes por disponibilidade (WorkManager).
-6. Consultas fora da main thread; testes básicos.
+- Os testes automatizados cobrem só as regras de negócio puras (`CatalogoSaude` e `IdadeValidador`); as telas, os repositórios e o banco ainda não têm testes automatizados.

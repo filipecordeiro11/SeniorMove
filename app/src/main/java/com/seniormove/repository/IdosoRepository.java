@@ -27,8 +27,6 @@ public class IdosoRepository {
     public Idoso buscarPorId(int id) {
         return dao.buscarPorId(id);
     }
-
-    /** Salva no banco local e depois envia uma cópia para a nuvem. */
     public void salvar(Idoso idoso) {
         if (idoso.getId() == 0) {
             long novoId = dao.inserir(idoso);

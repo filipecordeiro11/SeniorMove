@@ -1,6 +1,4 @@
 package com.seniormove.network;
-
-/** Resposta do ViaCEP. Os nomes dos campos são os mesmos do JSON. */
 public class ViaCepResponse {
 
     private String logradouro;
@@ -13,7 +11,5 @@ public class ViaCepResponse {
     public String getBairro() { return bairro; }
     public String getLocalidade() { return localidade; }
     public String getUf() { return uf; }
-
-    /** O ViaCEP responde {"erro": true} quando o CEP não existe. */
     public boolean isErro() { return Boolean.TRUE.equals(erro); }
 }

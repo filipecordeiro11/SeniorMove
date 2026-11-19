@@ -10,8 +10,6 @@ import com.seniormove.R;
 import com.seniormove.model.Usuario;
 import com.seniormove.repository.UsuarioRepository;
 import com.seniormove.ui.BaseActivity;
-
-/** Recuperar a senha sem internet: o usuário responde a pergunta de segurança e define uma senha nova. */
 public class RecuperarSenhaActivity extends BaseActivity {
 
     private UsuarioRepository usuarios;
@@ -37,8 +35,6 @@ public class RecuperarSenhaActivity extends BaseActivity {
         findViewById(R.id.btnContinuar).setOnClickListener(v -> continuar());
         findViewById(R.id.btnRedefinir).setOnClickListener(v -> redefinir());
     }
-
-    /** Passo 1: acha o usuário e mostra a pergunta de segurança dele. */
     private void continuar() {
         usuario = usuarios.buscarPorLogin(edtUsuario.getText().toString());
         if (usuario == null || usuario.getPerguntaSeguranca() == null) {
@@ -49,8 +45,6 @@ public class RecuperarSenhaActivity extends BaseActivity {
         txtPergunta.setText(usuario.getPerguntaSeguranca());
         containerResposta.setVisibility(View.VISIBLE);
     }
-
-    /** Passo 2: confere a resposta e troca a senha. */
     private void redefinir() {
         if (usuario == null) return;
 

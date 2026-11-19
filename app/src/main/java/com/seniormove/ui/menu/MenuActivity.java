@@ -32,7 +32,6 @@ public class MenuActivity extends BaseActivity {
         boolean admin = Sessao.isAdmin(this);
         String perfil = Sessao.perfil(this);
 
-        // Quem está logado e o que esse perfil pode fazer
         String nomePerfil = getString(admin ? R.string.perfil_nome_administrador : R.string.perfil_nome_cuidador);
         String texto = getString(R.string.menu_boas_vindas, Sessao.usuario(this), nomePerfil)
                 + "\n" + getString(admin ? R.string.perfil_desc_admin : R.string.perfil_desc_cuidador);
@@ -42,7 +41,6 @@ public class MenuActivity extends BaseActivity {
         }
         ((TextView) findViewById(R.id.txtPerfilAtual)).setText(texto);
 
-        // Itens exclusivos do Administrador
         findViewById(R.id.cardUsuarios).setVisibility(admin ? View.VISIBLE : View.GONE);
         findViewById(R.id.btnSincronizar).setVisibility(admin ? View.VISIBLE : View.GONE);
 
@@ -74,15 +72,11 @@ public class MenuActivity extends BaseActivity {
             startActivity(new Intent(this, LoginActivity.class));
             finish();
         });
-
-        // Mensagem de boas-vindas vinda do login ("Você entrou como ...")
         String boasVindas = getIntent().getStringExtra(EXTRA_MENSAGEM);
         if (boasVindas != null) {
             findViewById(R.id.raiz).post(() -> mostrarMensagem(boasVindas));
         }
     }
-
-    /** Envia todos os idosos e exercícios para o Firestore (se o google-services.json estiver configurado). */
     private void enviarParaNuvem() {
         FirestoreSyncService nuvem = new FirestoreSyncService(this);
         if (!nuvem.disponivel()) {

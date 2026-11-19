@@ -2,8 +2,6 @@ package com.seniormove.model;
 
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-
-/** Usuário que faz login no app (perfil: CUIDADOR ou ADMINISTRADOR). */
 @Entity(tableName = "usuario")
 public class Usuario {
 

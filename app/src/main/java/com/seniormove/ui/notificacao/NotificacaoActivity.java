@@ -116,8 +116,6 @@ public class NotificacaoActivity extends BaseActivity {
         mostrarMensagem("Exercício confirmado!");
         carregarHistorico();
     }
-
-    /** Painel de resumo: pendentes, confirmadas e percentual de adesão. */
     private void atualizarResumo(List<Notificacao> lista) {
         int confirmadas = 0;
         for (Notificacao n : lista) {
@@ -132,7 +130,6 @@ public class NotificacaoActivity extends BaseActivity {
         txtAdesao.setText(String.format(Locale.getDefault(), "%d%%", adesao));
     }
 
-    /** Equivalente ao NotificacaoService.gerarNotificacao() do projeto original, agora dentro do Android. */
     private void dispararNotificacaoDeExemplo() {
         List<Idoso> idosos = idosoRepository.listarTodos();
         List<Exercicio> exercicios = exercicioRepository.listarTodos();

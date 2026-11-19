@@ -23,8 +23,6 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract ExercicioDao exercicioDao();
     public abstract NotificacaoDao notificacaoDao();
     public abstract UsuarioDao usuarioDao();
-
-    /** Versão 1 -> 2: foto e endereço do idoso, e a tabela de usuários (login). Os dados antigos são mantidos. */
     private static final Migration MIGRACAO_1_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {
@@ -37,8 +35,6 @@ public abstract class AppDatabase extends RoomDatabase {
                     + "login TEXT, senhaHash TEXT, perfil TEXT)");
         }
     };
-
-    /** Versão 2 -> 3: pergunta de segurança (recuperar senha sem internet). */
     private static final Migration MIGRACAO_2_3 = new Migration(2, 3) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {

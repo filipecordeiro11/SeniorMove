@@ -35,8 +35,6 @@ public class IdosoFormActivity extends BaseActivity {
     private CheckBox chkAtivo;
     private ImageView imgFoto;
     private File fotoArquivo;
-
-    /** Abre a câmera do celular; quando a foto é tirada, reduz o arquivo e mostra no formulário. */
     private final ActivityResultLauncher<Uri> tirarFoto =
             registerForActivityResult(new ActivityResultContracts.TakePicture(), sucesso -> {
                 if (sucesso && fotoArquivo != null) {

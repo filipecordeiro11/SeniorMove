@@ -44,7 +44,7 @@ public class NotificationHelper {
         confirmar.putExtra(ConfirmarNotificacaoReceiver.EXTRA_NOTIFICACAO_ID, idNotificacao);
         PendingIntent acaoConfirmar = PendingIntent.getBroadcast(
                 context,
-                idNotificacao, // requestCode único por notificação
+                idNotificacao,
                 confirmar,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 
@@ -57,8 +57,6 @@ public class NotificationHelper {
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .addAction(R.drawable.ic_check, context.getString(R.string.confirmar), acaoConfirmar)
                 .setAutoCancel(true);
-
-        // Se o idoso tem foto, ela aparece grande na notificação
         if (fotoPath != null && new File(fotoPath).exists()) {
             Bitmap foto = BitmapFactory.decodeFile(fotoPath);
             if (foto != null) {

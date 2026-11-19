@@ -23,8 +23,6 @@ public class ExercicioRepository {
     public List<Exercicio> listarTodos() {
         return dao.listarTodos();
     }
-
-    /** Salva no banco local e depois envia uma cópia para a nuvem. */
     public void salvar(Exercicio exercicio) {
         if (exercicio.getId() == 0) {
             long novoId = dao.inserir(exercicio);

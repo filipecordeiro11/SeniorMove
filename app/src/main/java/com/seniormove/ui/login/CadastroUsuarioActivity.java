@@ -7,8 +7,6 @@ import android.widget.EditText;
 import com.seniormove.R;
 import com.seniormove.repository.UsuarioRepository;
 import com.seniormove.ui.BaseActivity;
-
-/** Tela para criar uma conta nova. Quem se cadastra por aqui entra sempre como Cuidador. */
 public class CadastroUsuarioActivity extends BaseActivity {
 
     public static final String EXTRA_LOGIN = "login";

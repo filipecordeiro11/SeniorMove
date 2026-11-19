@@ -5,8 +5,6 @@ import android.content.SharedPreferences;
 
 import com.seniormove.model.Usuario;
 import com.seniormove.ui.login.LoginActivity;
-
-/** Guarda quem está logado (usuário e perfil) e responde "esse usuário é administrador?". */
 public final class Sessao {
 
     private Sessao() { }

@@ -6,19 +6,13 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
-
-/** Testes unitários (JUnit 4) da regra de idade do cadastro de idosos. */
 public class IdadeValidadorTest {
-
-    // ---------- caminho feliz ----------
 
     @Test
     public void idadeDe75Anos_deveSerValida() {
         assertTrue(IdadeValidador.idadeValida(75));
         assertNull(IdadeValidador.validar(75));
     }
-
-    // ---------- casos de borda: limites e valores inválidos ----------
 
     @Test
     public void idadeExatamente60_deveSerValida() {

@@ -26,8 +26,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private UsuarioRepository usuarios;
     private EditText edtUsuario, edtSenha;
-
-    /** Serve para "Criar conta" e "Esqueci a senha": ao voltar, mostra a mensagem e preenche o usuário. */
     private final ActivityResultLauncher<Intent> launcherConta =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), resultado -> {
                 Intent dados = resultado.getData();

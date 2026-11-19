@@ -11,14 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Testes unitários (JUnit 4) da regra de negócio de saúde do SeniorMove:
- * decidir se um exercício é compatível com as doenças e restrições de um idoso.
- * Rodam na JVM, sem emulador, e não dependem de Activity nem de banco de dados.
- */
 public class CatalogoSaudeTest {
-
-    // ---------- métodos auxiliares para montar os objetos dos testes ----------
 
     private Idoso idosoComDoencasERestricoes(String doencas, String restricoes) {
         Idoso idoso = new Idoso();
@@ -32,8 +25,6 @@ public class CatalogoSaudeTest {
         exercicio.setRestricoesIncompativeis(restricoes);
         return exercicio;
     }
-
-    // ---------- caminho feliz: entradas válidas e comportamento esperado ----------
 
     @Test
     public void doencaArtrite_deveTrazerRestricoesJoelhoEOmbro() {
@@ -72,8 +63,6 @@ public class CatalogoSaudeTest {
         assertTrue(restricoes.contains("Joelho"));
         assertTrue(restricoes.contains("Ombro"));
     }
-
-    // ---------- casos de borda: nulos, vazios, desconhecidos e limites ----------
 
     @Test
     public void textoNulo_paraListaDeveRetornarListaVazia() {

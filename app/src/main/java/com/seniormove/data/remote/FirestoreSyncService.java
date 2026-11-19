@@ -10,11 +10,6 @@ import com.seniormove.model.Idoso;
 
 import java.util.HashMap;
 import java.util.Map;
-
-/**
- * Envia os dados para o Firebase Firestore (coleções "idosos" e "exercicios").
- * Se o google-services.json não estiver no projeto, não faz nada e o app segue só com o banco local.
- */
 public class FirestoreSyncService implements RemoteSyncService {
 
     private static final String TAG = "FirestoreSync";

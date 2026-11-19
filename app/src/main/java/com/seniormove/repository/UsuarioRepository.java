@@ -23,7 +23,6 @@ public class UsuarioRepository {
         this.dao = AppDatabase.getInstance(context).usuarioDao();
     }
 
-    /** Cria a conta. Devolve false se o nome de usuário já existe. */
     public boolean criarConta(String login, String senha, String perfil, String pergunta, String resposta) {
         login = normalizar(login);
         if (dao.buscarPorLogin(login) != null) {
@@ -38,8 +37,6 @@ public class UsuarioRepository {
         dao.inserir(usuario);
         return true;
     }
-
-    /** Contas de demonstração: cria só se ainda não existir (e completa a pergunta se faltar). */
     public void criarSeNaoExistir(String login, String senha, String perfil) {
         if (!criarConta(login, senha, perfil, PERGUNTA_TESTE, RESPOSTA_TESTE)) {
             Usuario existente = dao.buscarPorLogin(normalizar(login));
@@ -50,8 +47,6 @@ public class UsuarioRepository {
             }
         }
     }
-
-    /** Devolve o usuário se login e senha conferem; senão, null. */
     public Usuario autenticar(String login, String senha) {
         Usuario usuario = dao.buscarPorLogin(normalizar(login));
         if (usuario != null && hash(usuario.getLogin(), senha).equals(usuario.getSenhaHash())) {
@@ -67,8 +62,6 @@ public class UsuarioRepository {
     public List<Usuario> listarTodos() {
         return dao.listarTodos();
     }
-
-    /** Confere a resposta da pergunta de segurança (sem diferenciar maiúsculas). */
     public boolean respostaCorreta(Usuario usuario, String resposta) {
         return usuario.getRespostaHash() != null
                 && hashResposta(usuario.getLogin(), resposta).equals(usuario.getRespostaHash());
@@ -78,8 +71,6 @@ public class UsuarioRepository {
         usuario.setSenhaHash(hash(usuario.getLogin(), novaSenha));
         dao.atualizar(usuario);
     }
-
-    /** Troca o perfil. Devolve false se isso deixaria o sistema sem nenhum Administrador. */
     public boolean alterarPerfil(Usuario usuario, String novoPerfil) {
         boolean deixaDeSerAdmin = Usuario.PERFIL_ADMIN.equals(usuario.getPerfil())
                 && !Usuario.PERFIL_ADMIN.equals(novoPerfil);
@@ -90,8 +81,6 @@ public class UsuarioRepository {
         dao.atualizar(usuario);
         return true;
     }
-
-    /** O login vale sem diferenciar maiúsculas e sem espaços nas pontas. */
     private static String normalizar(String login) {
         return login.trim().toLowerCase(Locale.ROOT);
     }
@@ -99,8 +88,6 @@ public class UsuarioRepository {
     private static String hashResposta(String login, String resposta) {
         return hash(login, "resposta:" + resposta.trim().toLowerCase(Locale.ROOT));
     }
-
-    /** A senha nunca é guardada pura: salva-se o SHA-256 de "login:senha". */
     private static String hash(String login, String senha) {
         try {
             MessageDigest sha = MessageDigest.getInstance("SHA-256");

@@ -11,13 +11,9 @@ import com.seniormove.R;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
-
-/** Ajuda a guardar e mostrar a foto do idoso. */
 public final class FotoUtil {
 
     private FotoUtil() { }
-
-    /** Diminui a foto (lado maior = 800 px), corrige a rotação e sobrescreve o arquivo. */
     public static void reduzir(File arquivo) {
         try {
             int orientacao = new ExifInterface(arquivo.getAbsolutePath())
@@ -38,11 +34,8 @@ public final class FotoUtil {
                 bitmap.compress(Bitmap.CompressFormat.JPEG, 85, saida);
             }
         } catch (IOException e) {
-            // se falhar, a foto original continua valendo
         }
     }
-
-    /** Mostra a foto no ImageView; sem foto, mostra o ícone padrão. */
     public static void carregar(ImageView imagem, String caminho) {
         if (caminho != null && new File(caminho).exists()) {
             Bitmap bitmap = decodificar(caminho, 300);
@@ -53,8 +46,6 @@ public final class FotoUtil {
         }
         imagem.setImageResource(R.drawable.ic_foto_padrao);
     }
-
-    /** Lê a imagem já em tamanho reduzido, para não gastar memória. */
     private static Bitmap decodificar(String caminho, int ladoMaximo) {
         BitmapFactory.Options opcoes = new BitmapFactory.Options();
         opcoes.inJustDecodeBounds = true;

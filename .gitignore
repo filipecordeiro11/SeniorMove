@@ -10,7 +10,6 @@
 local.properties
 google-services.json
 
-# Firebase (cada integrante usa a própria cópia)
 app/google-services.json
 app/build/
 build/

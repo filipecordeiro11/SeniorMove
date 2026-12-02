@@ -104,8 +104,14 @@
                 android:layout_height="52dp"
                 android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
                 android:text="@string/demo_admin"
                 android:textColor="@color/texto_primario"
+                app:autoSizeMaxTextSize="14sp"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
                 app:strokeColor="@color/texto_secundario" />
 
             <Button
@@ -115,8 +121,14 @@
                 android:layout_height="52dp"
                 android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:maxLines="1"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp"
                 android:text="@string/demo_cuidador"
                 android:textColor="@color/texto_primario"
+                app:autoSizeMaxTextSize="14sp"
+                app:autoSizeMinTextSize="10sp"
+                app:autoSizeTextType="uniform"
                 app:strokeColor="@color/texto_secundario" />
         </LinearLayout>
 

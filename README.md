@@ -29,135 +29,7 @@ O **SeniorMove** é um aplicativo móvel nativo em Android desenvolvido para aux
 - **Linguagem:** Java
 - **Ambiente de Desenvolvimento:** Android Studio
 - **Persistência Local:** SQLite através da biblioteca Room (`AppDatabase`, DAOs e Repositories)
--
- 
-*
-*
-P
-e
-r
-s
-i
-s
-t
-ê
-n
-c
-i
-a
- 
-R
-e
-m
-o
-t
-a
-:
-*
-*
- 
-F
-i
-r
-e
-b
-a
-s
-e
- 
-F
-i
-r
-e
-s
-t
-o
-r
-e
- 
-(
-`
-F
-i
-r
-e
-s
-t
-o
-r
-e
-S
-y
-n
-c
-S
-e
-r
-v
-i
-c
-e
-`
-)
-,
- 
-c
-ó
-p
-i
-a
- 
-d
-e
- 
-i
-d
-a
-;
- 
-s
-ó
- 
-l
-i
-g
-a
- 
-s
-e
- 
-e
-x
-i
-s
-t
-i
-r
- 
-o
- 
-`
-g
-o
-o
-g
-l
-e
--
-s
-e
-r
-v
-i
-c
-e
-s
-.
-j
-s
-o
-n
-`
+- **Persistência Remota:** Firebase Firestore (`FirestoreSyncService`), cópia de ida; só liga se existir o `google-services.json`
 - **Recursos Nativos:** Notificações (`NotificationManager` / `NotificationHelper`), câmera (`TakePicture` + `FileProvider`) e Intent para chamadas/SMS
 - **Comunicação em Rede:** Retrofit consumindo a API ViaCEP
 - **Testes:** JUnit 4 (testes unitários das regras de negócio em `app/src/test/`)
@@ -178,7 +50,6 @@ app/src/main/java/com/seniormove/
 ├── util/           # FotoUtil (reduz e mostra a foto do idoso)
 └── ui/             # Interfaces com o usuário (Activities, Adapters e gerenciamento de layouts)
 
-
 ---
 
 ## Como Executar o Projeto
@@ -188,7 +59,7 @@ app/src/main/java/com/seniormove/
 3. Selecione a opção **Open** e navegue até a pasta raiz do projeto.
 4. Aguarde a sincronização do **Gradle** e o download das dependências.
 5. Crie ou selecione um emulador (AVD) rodando **Android 7.0 (API 24)** ou superior (ou conecte um dispositivo físico via Depuração USB).
-6. Execute o projeto clicando no botão **Run **.
+6. Execute o projeto clicando no botão **Run**.
 
 > **Contas de demonstração:** `admin` / `admin123` (Administrador) e `cuidador` / `cuidador123` (Cuidador), criadas na primeira abertura; na tela de login há botões que entram com elas. Se uma senha for redefinida, o botão de demonstração correspondente deixa de funcionar.
 
@@ -223,6 +94,5 @@ Para rodar, clique com o botão direito na classe de teste no Android Studio e e
 - `ESCOPO.md` — Descrição do problema, público-alvo, proposta de valor e cobertura de requisitos.
 - `BACKLOG.md` — Organização de tarefas, frentes de trabalho e distribuição das atividades entre os integrantes da equipe.
 - `docs/DOCUMENTACAO.md` — Detalhamento técnico dos requisitos funcionais, não funcionais
-
 
 Alunos: Marcos André, Arthur Lacerda, Filipe Cordeiro e Kenneth

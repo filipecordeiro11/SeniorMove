@@ -1,4 +1,4 @@
-# SeniorMove — Documentação do Projeto (T01 · ADS1252)
+# SeniorMove — Documentação do Projeto 
 
 > Projeto Integrador do Módulo — 1ª Etapa. App Android (Java) para lembrar idosos de fazerem
 > os exercícios certos, na hora certa, respeitando suas restrições de saúde.

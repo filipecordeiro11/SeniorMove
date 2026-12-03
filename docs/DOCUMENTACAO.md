@@ -176,16 +176,16 @@ flowchart LR
 | **Arquitetura em camadas + Repository** | Cumpre o requisito de separar interface, regra e dados, e permite trocar/adicionar a fonte remota sem mexer nas telas | Tudo dentro da Activity: rápido, mas difícil de testar e manter |
 
 ## 9. Cobertura dos requisitos mínimos do Projeto Integrador
-| Requisito do guia | Situação atual |
+| Requisito do guia | Situação final |
 |---|---|
-| 6 telas funcionais | ✅ 13 telas |
-| 2 perfis de acesso | ✅ Login com usuário e senha; perfis Cuidador e Administrador |
-| CRUD em 2 entidades | ✅ Idoso e Exercício |
-| Persistência local + remota | ✅ Local (Room) e remota (Firestore, cópia de ida) |
-| 1 API externa | ✅ ViaCEP (Retrofit) |
-| 1 recurso nativo | ✅ Notificações do Android |
-| Código em camadas | ✅ ui / repository / data / network / service / model |
-| Git com histórico distribuído, README e backlog | 🟡 README e backlog prontos; commits de todos os integrantes dependem do time |
+| 6 telas funcionais |  13 telas |
+| 2 perfis de acesso |  Login com usuário e senha; perfis Cuidador e Administrador |
+| CRUD em 2 entidades |  Idoso e Exercício |
+| Persistência local + remota |  Local (Room) e remota (Firestore, cópia de ida) |
+| 1 API externa |  ViaCEP (Retrofit) |
+| 1 recurso nativo |  Notificações do Android |
+| Código em camadas |  ui / repository / data / network / service / model |
+| Git com histórico distribuído, README e backlog |  README e backlog prontos; commits de todos os integrantes dependem do time |
 
 ### Testes automatizados (Lista L04)
 Os testes unitários usam JUnit 4, rodam na JVM (sem emulador) e ficam em `app/src/test/java/com/seniormove/model/`:
